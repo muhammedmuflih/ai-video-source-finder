@@ -1,5 +1,24 @@
 # AI Video Source Finder (React + Django REST Framework)
 
+## Demo and workflow
+
+[Watch the completed project demonstration](https://www.linkedin.com/feed/update/urn:li:activity:7521851055903633408/)
+
+Muflih built this React and Django application to help a reviewer investigate potential video sources. The interface accepts a clip and displays candidate links for manual review. The backend validates uploads, samples frames with OpenCV, and uses OCR and visual fingerprints to gather clues before querying configured sources such as YouTube when enabled.
+
+```mermaid
+flowchart LR
+    A[React upload interface] --> B[Django REST API]
+    B --> C[Validate and sample frames]
+    C --> D[OCR and perceptual hashes]
+    D --> E[Search configured sources]
+    E --> F[Candidate links for human review]
+```
+
+**Stack** · React, Vite, Python, Django REST Framework, OpenCV, OCR, perceptual hashing, and optional YouTube Data API integration.
+
+For a repeatable demo, use a short clip you own or are authorized to analyze. Run both local services using the setup instructions below, sign in, upload the clip, and inspect the returned links. Candidates are leads for investigation. Verify their provenance independently.
+
 Windows-friendly MVP for uploading a video, extracting representative frames, calculating perceptual hashes, and searching YouTube for candidate videos using the YouTube Data API.
 
 ## Important limitations
